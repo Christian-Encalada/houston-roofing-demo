@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-stone-bg: #faf9f6;
+  --color-mortar: #f2efe9;
+  --color-charcoal: #141618;
+  --color-slate-card: #1e2124;
+  --color-copper: #c4532d;
+  --color-copper-dark: #9e3e1e;
+  --color-copper-soft: #f6e7e1;
+  --color-ink: #141618;
+  --color-ink-muted: #525860;
+}
+
+:root {
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 160ms;
+  --dur-ui: 280ms;
+  --dur-section: 600ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-stone-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-stone-bg);
+  color: var(--color-ink);
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Custom Range Input for Instant Estimator */
+input[type="range"].roof-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #d8d3ca;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].roof-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #c4532d;
+  border: 3px solid #faf9f6;
+  box-shadow: 0 2px 8px rgba(20, 22, 24, 0.25);
+  transition: transform var(--dur-micro) var(--ease-craft), background-color var(--dur-micro) var(--ease-craft);
+}
+
+input[type="range"].roof-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #9e3e1e;
+}
+
+input[type="range"].roof-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #c4532d;
+  border: 3px solid #faf9f6;
+  box-shadow: 0 2px 8px rgba(20, 22, 24, 0.25);
+  transition: transform var(--dur-micro) var(--ease-craft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
